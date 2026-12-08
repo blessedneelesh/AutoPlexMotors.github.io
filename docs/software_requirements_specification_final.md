@@ -1,11 +1,12 @@
 # Overview
 
-This document is the Software Requirements Specification (SRS) for AutoPlex Motors, a dealership management system covering master data (customers, employees, vendors), vehicle and parts inventory, banking (bank accounts, internal transaction ledger, simulated bank statements, transfers), sales invoicing, and accounts receivable through Phase 5. It converts the 18 incremental user stories (plus Story 13.1) into testable "shall" requirements and groups them by feature (for example, everything about the customer form sits under one "Customer Management" feature).
+This Software Requirements Specification (SRS) defines the functional and non-functional requirements for AutoPlex Motors, a dealership management system covering master data, vehicle and parts inventory, banking, sales invoicing, and accounts receivable through Phase 5. It provides a testable baseline for designing, building, and verifying the system.
 
+# Software Requirements
 
-**How to read it:** each functional requirement has a sequential ID (`FR1`, `FR2`, etc.); each non-functional requirement has a sequential ID (`NFR1`, `NFR2`, etc.). Story references in brackets identify the source user story, e.g. *[S8]* = Story 8. Requirements under a feature may rely on earlier features only, matching the story dependency order.
+This section defines what the system shall do and the quality constraints it shall meet. Functional requirements are grouped by feature and assigned sequential `FR` IDs; non-functional requirements are grouped by quality attribute and assigned sequential `NFR` IDs. Bracketed story references identify the source user story, for example *[S8]*. Requirements follow the project delivery dependencies.
 
-# Functional Requirements
+## Functional Requirements
 
 ### Customer Management (Customer form and list)
 
@@ -200,7 +201,7 @@ This document is the Software Requirements Specification (SRS) for AutoPlex Moto
 | FR102 | The system shall show Overdue for an open AR past its due date. *[S17]* |
 | FR103 | The system shall filter by status and customer. *[S17]* |
 
-# Non-Functional Requirements
+## Non-Functional Requirements
 
 ### Reliability and Transaction Integrity
 
@@ -238,3 +239,109 @@ This document is the Software Requirements Specification (SRS) for AutoPlex Moto
 | :-------------: | :----------: |
 | NFR11 | When multiple search or filter criteria are selected, each returned list item shall satisfy all selected criteria. *[S5, S13, S17]* |
 | NFR12 | Lists shall display one current status per record, and vehicle margin shall be shown as unavailable when it cannot be calculated rather than as an error. *[S5]* |
+
+# Change Management Plan
+
+## 1. Preparing the dealership
+
+Before installation, we will meet with the owner and staff to learn how they currently handle sales, purchasing, inventory and accounting. We will compare this with what the new system covers (master data, inventory, banking, sales invoices and accounts receivable) and identify what will change.
+
+The dealership will choose a staff "champion" to attend early demos, collect feedback and answer basic questions. The owner and champion will decide who is responsible for data accuracy, user access and launch approval.
+
+## 2. Training staff
+
+Each group will practise the tasks for its role:
+
+- **Sales:** manage customers, find vehicles, create and post invoices, and record payment terms.
+- **Purchasing and inventory:** manage vendors, vehicles and parts.
+- **Accounting:** set up bank accounts, review transactions and simulated bank statements, record customer payments and check balances.
+- **Administrators:** manage accounts and access, and back up and restore data.
+
+Training will use a practice system with sample data, supported by short guides. Staff will get access to the live system once they can complete their tasks without help. A follow-up session is planned about two weeks after launch; this is a proposed schedule for the team to confirm. Reporting is not covered because it is outside the current scope.
+
+## 3. Working with existing software
+
+We will list the dealership's current tools and records, then decide whether the new system will replace each one, share data with it or leave it unchanged. We will also agree on which source is correct for each type of data.
+
+Existing data will be cleaned and imported into the new PostgreSQL database through a controlled import process. A trial import will check for missing or duplicate records and confirm that counts and financial totals match. We will also test the system on the dealership's computers, browsers, printers and network.
+
+The system will not connect to a live bank. Any new external connection must be reviewed and approved as a future change.
+
+## 4. Rolling out in stages
+
+The system will launch in this order: master data (Phase 1), inventory (Phase 2), banking (Phase 3), sales invoicing (Phase 4) and accounts receivable (Phase 5). Each stage will be tested with a few users before moving on. Banking must be ready before sales receipts and receivables are enabled, in keeping with the user-story dependencies.
+
+If the owner approves, the old process will remain available for up to two weeks to compare results; this overlap period is a proposed value to confirm before launch. Financial transactions must not be entered separately in both systems. The old process will be retired once the records match and the owner approves. If a serious problem occurs, we will pause that stage and use an agreed backup process.
+
+## 5. Resolving issues
+
+Staff will record problems in a shared log, including what happened, what they expected, where it occurred and how to repeat it. Each issue will be given an owner and a priority. The following response targets are proposed for initial review, not guaranteed fix times:
+
+| Priority | Example | Target response |
+| :----------: | :---------- | :---------- |
+| Critical | System is down or financial data looks wrong | Same business day |
+| High | A main task is blocked but has a safe workaround | Within 2 business days |
+| Low | Appearance issue or improvement request | Next scheduled update |
+
+
+## 6. Measuring success
+
+We plan to review progress weekly for the first month, then monthly for two more months; this proposed schedule should be confirmed by the owner and team. We will check system use, open issues and their age, data accuracy and tasks that staff find difficult. The results will guide further training and fixes. Changes will be tested against affected requirements before release, and user guides will be updated as needed.
+
+# Traceability links
+
+The following tables connect the in-scope requirements to the design artifacts that represent them. Requirement ID ranges refer to the sequential IDs in the Functional and Non-Functional Requirements tables above.
+
+## Use Case Diagram Traceability
+
+| Artifact ID | Artifact Name | Requirement ID |
+| :-------------: | :----------: | :----------: |
+| UC-SI | [Create Sales Invoice](../artifacts/useCaseDiagram/Create%20Invoice.png) | FR58-FR70 |
+| UC-PV | [Purchase Vehicle](../artifacts/useCaseDiagram/purchase%20Vehicle.png) | FR21-FR25 |
+
+## Class Diagram Traceability
+
+| Artifact Name | Requirement ID |
+| :-------------: | :----------: |
+| Domain Story 1 — [Manage customers](../artifacts/classDiagram/DomainClassDiagram/story1.png); Detailed [Manage customers](../artifacts/classDiagram/DetailClassDiagram/story1.png) | FR1-FR7 |
+| Domain Story 2 — [Manage employees](../artifacts/classDiagram/DomainClassDiagram/story2.png); Detailed [Manage employees](../artifacts/classDiagram/DetailClassDiagram/story2.png) | FR10-FR15 |
+| Domain Story 3 — [Manage vendors](../artifacts/classDiagram/DomainClassDiagram/story3.png); Detailed [Manage vendors](../artifacts/classDiagram/DetailClassDiagram/story3.png) | FR16-FR20 |
+| Domain Story 4 — [Add vehicle](../artifacts/classDiagram/DomainClassDiagram/story4.png); Detailed [Add vehicle](../artifacts/classDiagram/DetailClassDiagram/story4.png) | FR21-FR25 |
+| Domain Story 5 — [Browse vehicles](../artifacts/classDiagram/DomainClassDiagram/story5.png); Detailed [Browse vehicles](../artifacts/classDiagram/DetailClassDiagram/story5%20with%20calculateProfit%20method.png) | FR26-FR29 |
+| Domain Story 6 — [Manage parts](../artifacts/classDiagram/DomainClassDiagram/story6.png); Detailed [Manage parts](../artifacts/classDiagram/DetailClassDiagram/Story6%20with%20private%20service%20methods.png) | FR30-FR35 |
+| Domain Story 7 — [Banks and accounts](../artifacts/classDiagram/DomainClassDiagram/story7.png) | FR36-FR41 |
+| Domain Story 8 — [Transaction ledger](../artifacts/classDiagram/DomainClassDiagram/story8.png); Detailed [Transaction ledger](../artifacts/classDiagram/DetailClassDiagram/story8.png) | FR42-FR48 |
+| Domain Story 9 — [Statement lines](../artifacts/classDiagram/DomainClassDiagram/story9.png); Detailed [Statement lines](../artifacts/classDiagram/DetailClassDiagram/story9.png) | FR49-FR53 |
+| Domain Story 10 — [Account transfers](../artifacts/classDiagram/DomainClassDiagram/story10.png); Detailed [Account transfers](../artifacts/classDiagram/DetailClassDiagram/story10.png) | FR54-FR57 |
+| Domain Story 11 — [Draft sales invoice](../artifacts/classDiagram/DomainClassDiagram/story11.png); Detailed [Draft sales invoice](../artifacts/classDiagram/DetailClassDiagram/story11.png) | FR58-FR65 |
+| Domain Story 12 — [Post sales invoice](../artifacts/classDiagram/DomainClassDiagram/story12.png); Detailed [Post sales invoice](../artifacts/classDiagram/DetailClassDiagram/story12.png) | FR66-FR70 |
+| Domain Story 13 — [Cancel and browse invoices](../artifacts/classDiagram/DomainClassDiagram/story13.png); Detailed [Cancel and browse invoices](../artifacts/classDiagram/DetailClassDiagram/story13.png) | FR71-FR74 |
+| Domain Story 13.1 — [Customer invoices](../artifacts/classDiagram/DomainClassDiagram/story13.1.png); Detailed [Customer invoices](../artifacts/classDiagram/DetailClassDiagram/story13.1.png) | FR75-FR79 |
+| Detailed Story 14 — [Payment condition, receipt, and AR](../artifacts/classDiagram/DetailClassDiagram/story14.png) | FR80-FR88 |
+| Domain Story 15 — [Later customer payment](../artifacts/classDiagram/DomainClassDiagram/story15.png); Detailed [Later customer payment](../artifacts/classDiagram/DetailClassDiagram/story15.png) | FR89-FR94 |
+| Domain Story 16 — [Unlinked receipt](../artifacts/classDiagram/DomainClassDiagram/story16.png); Detailed [Unlinked receipt](../artifacts/classDiagram/DetailClassDiagram/story16.png) | FR95-FR99 |
+| Domain Story 17 — [AR list and aging](../artifacts/classDiagram/DomainClassDiagram/story17.png); Detailed [AR list and aging](../artifacts/classDiagram/DetailClassDiagram/story17.png) | FR100-FR103 |
+| Domain Story 18 — [Customer balances](../artifacts/classDiagram/DomainClassDiagram/story18.png); Detailed [Customer balances](../artifacts/classDiagram/DetailClassDiagram/story18.png) | FR8-FR9 |
+
+## Activity Diagram Traceability
+
+| Artifact ID | Artifact Name | Requirement ID |
+| :-------------: | :----------: | :----------: |
+| AD-SI | [Create Invoice](../artifacts/activityDiagram/activityCreateInvoice.png) | FR58-FR70, FR80-FR88, NFR1, NFR3 |
+| AD-PV | [Purchase Vehicle](../artifacts/activityDiagram/activityPurchaseVehicle.png) | FR21-FR25 |
+
+# Software Artifacts
+
+This section provides access to the project documents and design artifacts that support and illustrate the requirements in this SRS.
+
+* [Incremental User Stories](incremental_user_stories.md)
+* [AutoPlex Motors project site](../index.html)
+* [Updated Entity Relationship Diagram](../artifacts/ERDiagram/autoplex_motors_erd_v3.png)
+* [Use Case Diagram — Create Sales Invoice](../artifacts/useCaseDiagram/Create%20Invoice.png)
+* [Use Case Diagram — Purchase Vehicle](../artifacts/useCaseDiagram/purchase%20Vehicle.png)
+* [Activity Diagram — Create Invoice](../artifacts/activityDiagram/activityCreateInvoice.png)
+* [Activity Diagram — Purchase Vehicle](../artifacts/activityDiagram/activityPurchaseVehicle.png)
+* [Domain and Detailed Class Diagrams](../index.html#class)
+* [Sequence Diagrams](../index.html#sequence)
+* [State Machine Diagrams](../index.html#statemachine)
+* [Object Diagrams](../index.html#object)
