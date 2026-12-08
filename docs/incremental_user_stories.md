@@ -12,21 +12,6 @@ Banking is built before receivables. Every customer payment is saved directly as
 - Phase 4, Sales invoice: 11 Create a draft sales invoice, 12 Post a sales invoice, 13 Cancel and browse sales invoices
 - Phase 5, Accounts Receivable: 14 Payment condition, receipt, and AR, 15 Record a later customer payment, 16 Record a receipt not linked to AR, 17 AR list and aging, 18 Customer balances
 
-## Rules that apply to every story
-
-- Posting is atomic: all related records save, or none do.
-- Posted records are reversed or cancelled, never deleted.
-- Money uses decimal arithmetic.
-- Records keep their creation date, user, reference, and status.
-- Validation errors are shown before posting.
-- Every receipt and payment has a bank account. Cash uses a Cash on hand account.
-- Every posted receipt, payment, and transfer creates exactly one Transaction and one statement line.
-
-## Data model notes
-
-- Bank Receipt links to the Sales Invoice (`salesInvoiceId`) and, when one exists, the AR Invoice (`arInvoiceId`). A fully paid sale has no AR Invoice, so the Sales Invoice link is what ties its receipt to the sale.
-- No Customer Payment table is used.
-
 ## Phase 1: Master data
 
 ### Story 1: Manage customers
