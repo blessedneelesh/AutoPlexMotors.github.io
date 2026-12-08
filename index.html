@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AutoPlex Motors | Term Project</title>
-  <meta name="description" content="Term project site for AutoPlex Motors: a dealership sales, purchasing, banking, and reporting system.">
+  <meta name="description" content="Term project site for AutoPlex Motors: master data, inventory, banking, sales invoices, and accounts receivable.">
   <style>
     :root {
       --bg: #f5f7fb;
@@ -116,7 +116,7 @@
 
 <header class="hero">
   <h1>AutoPlex Motors</h1>
-  <p>A vehicle dealership management system covering inventory, banking, sales, receivables and payables, corrections, statement adjustments, and profit and loss reporting.</p>
+  <p>A vehicle dealership management system covering master data, inventory, banking, sales invoices, and accounts receivable.</p>
 </header>
 
 <nav>
@@ -142,15 +142,14 @@
       <p>
         <strong>AutoPlex Motors</strong> is the term project for CIS641 Software Analysis and Design. It is a
         software system that helps a vehicle dealership manage its day-to-day business. It tracks the
-        vehicles a dealership buys from vendors, the customers it sells to, the money owed in each
-        direction, the bank accounts through which money moves, and the resulting profit and loss.
+        vehicles a dealership buys from vendors, the customers it sells to, customer receivables,
+        and the bank accounts through which money moves.
       </p>
       <p>
-        The system is delivered as 31 small, incremental user stories in nine phases. Each story can be
+        The current scope contains 18 incremental user stories in five phases. Each story can be
         built, tested, and merged on its own and depends only on earlier stories. Banking is built
-        <em>before</em> receivables and payables, so every customer payment is saved directly as a
-        Bank Receipt and every vendor payment directly as a Bank Payment. No temporary payment
-        tables are needed and nothing has to be migrated later.
+        before receivables, so every customer payment is saved directly as a Bank Receipt.
+        No temporary payment table is needed.
       </p>
     </div>
 
@@ -161,19 +160,14 @@
       <div class="card"><h4>Phase 3: Banking foundation</h4><p>Banks and bank accounts (including Cash on hand), the internal transaction ledger, simulated statement lines, and transfers between accounts.</p></div>
       <div class="card"><h4>Phase 4: Sales invoice</h4><p>Draft, post, and cancel sales invoices. Posting marks the vehicle as Sold so it cannot be sold twice.</p></div>
       <div class="card"><h4>Phase 5: Accounts receivable</h4><p>Paid in full, partial, or credit sales. Bank Receipts are posted, AR is created only when a balance remains, and AR aging and customer balances are tracked.</p></div>
-      <div class="card"><h4>Phase 6: Accounts payable</h4><p>The payment condition on vehicle purchases. Bank Payments are posted, AP Bills are created only when a vendor balance remains, and AP aging is tracked.</p></div>
-      <div class="card"><h4>Phase 7: Corrections</h4><p>Reverse an incorrect receipt or payment with a reason, restoring bank, AR, and AP balances.</p></div>
-      <div class="card"><h4>Phase 8: Statement adjustments</h4><p>Statement-only bank activity (interest, charges, refunds) and adjustments posted to both the statement and the books.</p></div>
-      <div class="card"><h4>Phase 9: Reporting</h4><p>Revenue, COGS, operating expenses, and the Profit &amp; Loss report, with period comparison, drill-down, and export.</p></div>
     </div>
 
     <h3>Key business flows</h3>
     <div class="card">
       <ul>
-        <li><strong>Purchase a vehicle:</strong> choose a vendor, enter the vehicle details, purchase price, and additional costs, and add the vehicle to inventory as Available. Record whether it was paid in full, partially, or on credit. Any amount paid now is posted as a Bank Payment, and an AP Bill is created only when a vendor balance remains.</li>
+        <li><strong>Purchase a vehicle:</strong> choose a vendor, enter the vehicle details, purchase price, and additional costs, calculate the total vehicle cost, and add the vehicle to inventory as Available.</li>
         <li><strong>Sell a vehicle:</strong> choose a customer, an available vehicle, and a salesperson, enter the price, discount, tax, and fees, then save a Draft invoice. Posting the invoice marks the vehicle as Sold. Any amount received is posted as a Bank Receipt, and an AR Invoice is created only when a balance remains.</li>
-        <li><strong>Move money:</strong> every receipt, payment, transfer, adjustment, and reversal posts exactly one internal Transaction and one simulated statement line, and updates the account's book balance.</li>
-        <li><strong>Report:</strong> generate a Profit &amp; Loss report for a month, quarter, or year to date, compare it with a previous period, drill down to the source records, and export it.</li>
+        <li><strong>Move money:</strong> every receipt or transfer posts exactly one internal Transaction and one simulated statement line, and updates the account's book balance.</li>
       </ul>
     </div>
   </section>
@@ -189,10 +183,6 @@
       <div class="card"><h4>Phase 3: Banking foundation</h4><p>7 Banks and bank accounts<br>8 Internal transaction ledger<br>9 Simulated statement lines<br>10 Transfer between accounts</p></div>
       <div class="card"><h4>Phase 4: Sales invoice</h4><p>11 Create a draft sales invoice<br>12 Post a sales invoice<br>13 Cancel and browse sales invoices<br>View a customer's sales invoices</p></div>
       <div class="card"><h4>Phase 5: Accounts receivable</h4><p>14 Payment condition, receipt, and AR<br>15 Record a later customer payment<br>16 Record a receipt not linked to AR<br>17 AR list and aging<br>18 Customer balances</p></div>
-      <div class="card"><h4>Phase 6: Accounts payable</h4><p>19 Vehicle purchase payment condition and AP<br>20 Record a later vendor payment<br>21 Record a payment not linked to AP<br>22 AP list and aging</p></div>
-      <div class="card"><h4>Phase 7: Corrections</h4><p>23 Reverse a banking transaction</p></div>
-      <div class="card"><h4>Phase 8: Statement adjustments</h4><p>24 Statement-only adjustment<br>25 Add and post an adjustment</p></div>
-      <div class="card"><h4>Phase 9: Reporting</h4><p>26 Revenue<br>27 COGS<br>28 Operating expenses<br>29 Profit &amp; Loss report<br>30 Compare periods<br>31 Drill-down and export</p></div>
     </div>
 
     <h3>Rules that apply to every story</h3>
@@ -204,7 +194,7 @@
         <li>Records keep their creation date, user, reference, and status.</li>
         <li>Validation errors are shown before posting.</li>
         <li>Every receipt and payment has a bank account. Cash uses a Cash on hand account.</li>
-        <li>Every posted receipt, payment, transfer, and adjustment creates exactly one Transaction and one statement line.</li>
+        <li>Every posted receipt, payment, and transfer creates exactly one Transaction and one statement line.</li>
       </ul>
     </div>
 
@@ -212,9 +202,132 @@
     <div class="card">
       <ul>
         <li><strong>Bank Receipt</strong> links to the Sales Invoice (<code>salesInvoiceId</code>) and, when one exists, the AR Invoice (<code>arInvoiceId</code>). A fully paid sale has no AR Invoice, so the Sales Invoice link ties its receipt to the sale.</li>
-        <li><strong>Bank Payment</strong> links to the Vehicle (<code>vehicleId</code>) and, when one exists, the AP Bill (<code>apBillId</code>).</li>
-        <li>No Customer Payment or Vendor Payment table is used.</li>
+        <li>No Customer Payment table is used.</li>
       </ul>
+    </div>
+
+    <h3>Phase 1: Master data</h3>
+    <div class="card">
+      <h4>Story 1: Manage customers</h4>
+      <p><strong>Depends on:</strong> Nothing</p>
+      <p>As a salesperson, create, edit, search, and view customers with name, phone, email, address, city, state, and ZIP; activate or deactivate customers.</p>
+      <p><strong>Acceptance criteria:</strong> First and last name are required. Email must be valid when provided. New customers are Active. Inactive customers cannot be selected on new invoices. Balance and totalPurchases are read-only and default to 0.</p>
+      <p><strong>Not yet:</strong> Balance and totalPurchases remain 0 until Story 18.</p>
+    </div>
+    <div class="card">
+      <h4>Story 2: Manage employees</h4>
+      <p><strong>Depends on:</strong> Nothing</p>
+      <p>As an administrator, create, edit, and view employees with name, department, job, salary, bonus, commission rate, hire date, status, and salesperson designation.</p>
+      <p><strong>Acceptance criteria:</strong> First and last name are required. Salary and bonus cannot be negative. Commission rate must be from 0 to 100 percent. Inactive employees cannot be assigned to new invoices.</p>
+    </div>
+    <div class="card">
+      <h4>Story 3: Manage vendors</h4>
+      <p><strong>Depends on:</strong> Nothing</p>
+      <p>As a purchasing officer, create, edit, search, and view vendors with contact, phone, email, address, type, and status.</p>
+      <p><strong>Acceptance criteria:</strong> Vendor name is required. Type is Vehicle, Parts, or Service. Inactive vendors cannot be selected on new purchases. Balance and totalPurchases are read-only and default to 0.</p>
+    </div>
+
+    <h3>Phase 2: Inventory</h3>
+    <div class="card">
+      <h4>Story 4: Add a vehicle to inventory</h4>
+      <p><strong>Depends on:</strong> Story 3</p>
+      <p>As a purchasing officer, select a vendor and enter VIN, make, model, year, color, purchase date, warehouse, intended selling price, purchase price, and additional costs.</p>
+      <p><strong>Acceptance criteria:</strong> Vendor and unique VIN are required. Purchase price is greater than zero. Additional costs and intended selling price cannot be negative. Total vehicle cost equals purchase price plus additional costs. The vehicle starts with Available status.</p>
+    </div>
+    <div class="card">
+      <h4>Story 5: Browse vehicle inventory</h4>
+      <p><strong>Depends on:</strong> Story 4</p>
+      <p>As an inventory manager, view and filter vehicles and search by VIN, make, or model. Gross profit equals selling price minus total cost; gross margin equals gross profit divided by selling price.</p>
+      <p><strong>Acceptance criteria:</strong> Profit and margin use total cost. Search and status filters work together. Margin is unavailable when selling price is zero.</p>
+    </div>
+    <div class="card">
+      <h4>Story 6: Manage parts inventory</h4>
+      <p><strong>Depends on:</strong> Story 3</p>
+      <p>As a parts inventory manager, create and edit parts with part number, name, category, vendor, cost price, selling price, quantity, reorder level, and warehouse.</p>
+      <p><strong>Acceptance criteria:</strong> Part number is required and unique. Vendor is required. Prices and quantity cannot be negative. A part is low stock at or below reorder level. Inventory value equals quantity multiplied by cost price.</p>
+    </div>
+
+    <h3>Phase 3: Banking foundation</h3>
+    <div class="card">
+      <h4>Story 7: Banks and bank accounts</h4>
+      <p><strong>Depends on:</strong> Nothing; may be built in parallel</p>
+      <p>As an accountant, create banks and accounts with name, account number, routing number, type, opening balance, and status.</p>
+      <p><strong>Acceptance criteria:</strong> An account belongs to a bank. Account name and type are required. Opening balance cannot be negative. Book balance starts at the opening balance. Account numbers are masked in lists. Inactive accounts cannot be used later. Cash on hand is a supported account type.</p>
+    </div>
+    <div class="card">
+      <h4>Story 8: Internal transaction ledger</h4>
+      <p><strong>Depends on:</strong> Story 7</p>
+      <p>As an accountant, record and filter internal bank Transactions posted through one posting service.</p>
+      <p><strong>Acceptance criteria:</strong> Direction is in or out and amount is greater than zero. Incoming Transactions increase book balance; outgoing Transactions decrease it and cannot exceed the balance. Draft Transactions do not affect balances. Posted Transactions cannot be edited or deleted. Filters include account, direction, and date.</p>
+    </div>
+    <div class="card">
+      <h4>Story 9: Simulated statement lines</h4>
+      <p><strong>Depends on:</strong> Story 8</p>
+      <p>As an accountant, receive exactly one simulated statement line for every posted Transaction.</p>
+      <p><strong>Acceptance criteria:</strong> Incoming Transactions set a deposit and outgoing Transactions set a withdrawal, never both. Lines are matched, store the Transaction ID, and use simulated source. Running balance is calculated by statement-date order. Filters include account, month, and type.</p>
+    </div>
+    <div class="card">
+      <h4>Story 10: Transfer between bank accounts</h4>
+      <p><strong>Depends on:</strong> Story 9</p>
+      <p>As an accountant, move money between two different active bank accounts under one transfer reference.</p>
+      <p><strong>Acceptance criteria:</strong> Amount is greater than zero and cannot exceed the source balance. Both balances update together. The transfer creates two Transactions and two statement lines and does not affect revenue or expenses.</p>
+    </div>
+
+    <h3>Phase 4: Sales invoice</h3>
+    <div class="card">
+      <h4>Story 11: Create a draft sales invoice</h4>
+      <p><strong>Depends on:</strong> Stories 1, 2, and 4</p>
+      <p>As a salesperson, select an existing customer and available vehicle, assign a salesperson, and enter sale price, discount, tax, fees, invoice date, and due date.</p>
+      <p><strong>Acceptance criteria:</strong> Only available vehicles can be selected. Customer, salesperson, vehicle, invoice date, and sale price are required. Discount cannot exceed sale price. Invoice total is sale price plus tax and fees minus discount and must be greater than zero. Draft paid amount is 0 and balance equals total. The invoice number is unique.</p>
+    </div>
+    <div class="card">
+      <h4>Story 12: Post a sales invoice</h4>
+      <p><strong>Depends on:</strong> Story 11</p>
+      <p>As a salesperson, validate and post a Draft invoice and mark the selected vehicle Sold.</p>
+      <p><strong>Acceptance criteria:</strong> Only Draft invoices can be posted. Posting validates again before saving. Vehicle status changes to Sold and stores the invoice ID. A Sold vehicle cannot be selected again. Concurrent posting of the same vehicle allows only one success. Posted invoices cannot be edited or deleted.</p>
+    </div>
+    <div class="card">
+      <h4>Story 13: Cancel and browse sales invoices</h4>
+      <p><strong>Depends on:</strong> Story 12</p>
+      <p>As a salesperson, cancel an unpaid posted invoice with a reason and list, search, or open invoices.</p>
+      <p><strong>Acceptance criteria:</strong> Only invoices with paid equal to 0 can be cancelled. Cancellation sets status to Cancelled and returns the vehicle to Available. A reason is required. Cancelled invoices remain visible and searchable.</p>
+    </div>
+    <div class="card">
+      <h4>Story 13.1: View a customer's sales invoices</h4>
+      <p>As a salesperson or accountant, list all sales invoices for one customer in invoice-date and number order.</p>
+      <p><strong>Acceptance criteria:</strong> <code>GET /SalesInvoice/GetSalesInvoiceByCustomer?customerId=</code> returns 200 for a valid or unknown customer. Customers with no invoices return an empty list rather than 404. Response fields are invoice number, invoice date, vehicle, salesperson, amount, paid, and payment status. The response is read-only and not paged.</p>
+    </div>
+
+    <h3>Phase 5: Accounts receivable</h3>
+    <div class="card">
+      <h4>Story 14: Payment condition, receipt, and AR</h4>
+      <p><strong>Depends on:</strong> Stories 9 and 12</p>
+      <p>As a salesperson, record full, partial, or credit payment and save a Bank Receipt whenever money is received.</p>
+      <p><strong>Acceptance criteria:</strong> Full payment sets paid to the total and balance to zero with no AR record. Partial payment creates AR and leaves a balance. Credit sales create AR with no Bank Receipt. Amount received cannot be negative or exceed the invoice total. Payment method is Cash, Card, Transfer, or Check. A bank account is required for money received and cannot be inactive. Invoice, AR, receipt, Transaction, statement line, and book balance save together.</p>
+    </div>
+    <div class="card">
+      <h4>Story 15: Record a later customer payment</h4>
+      <p><strong>Depends on:</strong> Story 14</p>
+      <p>As an accounts receivable clerk, select an open AR invoice and record date, amount, method, reference, and bank account.</p>
+      <p><strong>Acceptance criteria:</strong> Amount is greater than zero and cannot exceed the AR balance. Each payment creates a separate Bank Receipt, Transaction, and statement line. AR and Sales Invoice paid, balance, and status update together. Full payment sets Paid; partial payment sets Partial. The selected active account's book balance increases. Previous receipts are preserved.</p>
+    </div>
+    <div class="card">
+      <h4>Story 16: Record a receipt not linked to AR</h4>
+      <p><strong>Depends on:</strong> Story 9</p>
+      <p>As an accounts receivable clerk, record money received from another payer that is not linked to an invoice.</p>
+      <p><strong>Acceptance criteria:</strong> Payer, date, amount, method, bank account, and description are required. Amount is greater than zero. The receipt creates one Transaction and one statement line and increases the active account balance. It changes no customer, invoice, or AR balance. Previous receipts are preserved.</p>
+    </div>
+    <div class="card">
+      <h4>Story 17: AR list and aging</h4>
+      <p><strong>Depends on:</strong> Story 14</p>
+      <p>As an accountant, view outstanding AR with customer, invoice, due date, amount, paid, balance, days overdue, and status.</p>
+      <p><strong>Acceptance criteria:</strong> Days overdue is as-of date minus due date and never below zero. Open past-due AR is Overdue. The list filters by status and customer.</p>
+    </div>
+    <div class="card">
+      <h4>Story 18: Customer balances</h4>
+      <p><strong>Depends on:</strong> Stories 14 and 15</p>
+      <p>As an accountant, keep customer balance and total purchases current.</p>
+      <p><strong>Acceptance criteria:</strong> Customer balance equals the sum of open AR balances. Total purchases equals the sum of posted, non-cancelled invoice totals. Both update on posting, payment, and cancellation. Balance is never negative.</p>
     </div>
   </section>
 
@@ -240,7 +353,7 @@
     <h2>1. Entity Relationship Diagram</h2>
     <figure class="artifact">
       <figcaption>Updated ERD
-        <span>Includes entities for vendors, vehicles, sales, AR/AP, bank accounts, the internal ledger, and statement lines.</span>
+        <span>Includes entities for customers, vendors, vehicles, sales, AR, bank accounts, the internal ledger, and statement lines.</span>
       </figcaption>
       <a class="img-link" href="artifacts/ERDiagram/autoplex_motors_erd_v3.png"><img src="artifacts/ERDiagram/autoplex_motors_erd_v3.png" alt="AutoPlex Motors updated entity relationship diagram"></a>
     </figure>
@@ -277,7 +390,7 @@
       </figure>
       <figure class="artifact">
         <figcaption>Purchase Vehicle
-          <span>Select a vendor, enter the vehicle details and cost, validate, add the vehicle to inventory, create an AP bill, and mark it as available.</span>
+          <span>Select a vendor, enter the vehicle details and cost, validate, calculate the total cost, and add the vehicle to inventory as available.</span>
         </figcaption>
         <a class="img-link" href="artifacts/activityDiagram/activityPurchaseVehicle.png"><img src="artifacts/activityDiagram/activityPurchaseVehicle.png" alt="Activity diagram: Purchase Vehicle"></a>
       </figure>
