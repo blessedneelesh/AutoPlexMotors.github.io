@@ -295,38 +295,38 @@ The following tables connect the in-scope requirements to the design artifacts t
 ## Use Case Diagram Traceability
 
 | Artifact ID | Artifact Name | Requirement ID |
-| :-------------: | :----------: | :----------: |
-| UC-SI | [Create Sales Invoice](../artifacts/useCaseDiagram/Create%20Invoice.png) | FR58-FR70 |
-| UC-PV | [Purchase Vehicle](../artifacts/useCaseDiagram/purchase%20Vehicle.png) | FR21-FR25 |
+| :----------: | :----------: | :----------: |
+| UC-SI | [Create Sales Invoice](../artifacts/useCaseDiagram/CreateInvoice.png) | FR58-FR70 |
+| UC-PV | [Purchase Vehicle](../artifacts/useCaseDiagram/purchaseVehicle.png) | FR21-FR25 |
 
 ## Class Diagram Traceability
 
-| Artifact Name | Requirement ID |
-| :-------------: | :----------: |
-| Domain Story 1 — [Manage customers](../artifacts/classDiagram/DomainClassDiagram/story1.png); Detailed [Manage customers](../artifacts/classDiagram/DetailClassDiagram/story1.png) | FR1-FR7 |
-| Domain Story 2 — [Manage employees](../artifacts/classDiagram/DomainClassDiagram/story2.png); Detailed [Manage employees](../artifacts/classDiagram/DetailClassDiagram/story2.png) | FR10-FR15 |
-| Domain Story 3 — [Manage vendors](../artifacts/classDiagram/DomainClassDiagram/story3.png); Detailed [Manage vendors](../artifacts/classDiagram/DetailClassDiagram/story3.png) | FR16-FR20 |
-| Domain Story 4 — [Add vehicle](../artifacts/classDiagram/DomainClassDiagram/story4.png); Detailed [Add vehicle](../artifacts/classDiagram/DetailClassDiagram/story4.png) | FR21-FR25 |
-| Domain Story 5 — [Browse vehicles](../artifacts/classDiagram/DomainClassDiagram/story5.png); Detailed [Browse vehicles](../artifacts/classDiagram/DetailClassDiagram/story5%20with%20calculateProfit%20method.png) | FR26-FR29 |
-| Domain Story 6 — [Manage parts](../artifacts/classDiagram/DomainClassDiagram/story6.png); Detailed [Manage parts](../artifacts/classDiagram/DetailClassDiagram/Story6%20with%20private%20service%20methods.png) | FR30-FR35 |
-| Domain Story 7 — [Banks and accounts](../artifacts/classDiagram/DomainClassDiagram/story7.png) | FR36-FR41 |
-| Domain Story 8 — [Transaction ledger](../artifacts/classDiagram/DomainClassDiagram/story8.png); Detailed [Transaction ledger](../artifacts/classDiagram/DetailClassDiagram/story8.png) | FR42-FR48 |
-| Domain Story 9 — [Statement lines](../artifacts/classDiagram/DomainClassDiagram/story9.png); Detailed [Statement lines](../artifacts/classDiagram/DetailClassDiagram/story9.png) | FR49-FR53 |
-| Domain Story 10 — [Account transfers](../artifacts/classDiagram/DomainClassDiagram/story10.png); Detailed [Account transfers](../artifacts/classDiagram/DetailClassDiagram/story10.png) | FR54-FR57 |
-| Domain Story 11 — [Draft sales invoice](../artifacts/classDiagram/DomainClassDiagram/story11.png); Detailed [Draft sales invoice](../artifacts/classDiagram/DetailClassDiagram/story11.png) | FR58-FR65 |
-| Domain Story 12 — [Post sales invoice](../artifacts/classDiagram/DomainClassDiagram/story12.png); Detailed [Post sales invoice](../artifacts/classDiagram/DetailClassDiagram/story12.png) | FR66-FR70 |
-| Domain Story 13 — [Cancel and browse invoices](../artifacts/classDiagram/DomainClassDiagram/story13.png); Detailed [Cancel and browse invoices](../artifacts/classDiagram/DetailClassDiagram/story13.png) | FR71-FR74 |
-| Domain Story 13.1 — [Customer invoices](../artifacts/classDiagram/DomainClassDiagram/story13.1.png); Detailed [Customer invoices](../artifacts/classDiagram/DetailClassDiagram/story13.1.png) | FR75-FR79 |
-| Detailed Story 14 — [Payment condition, receipt, and AR](../artifacts/classDiagram/DetailClassDiagram/story14.png) | FR80-FR88 |
-| Domain Story 15 — [Later customer payment](../artifacts/classDiagram/DomainClassDiagram/story15.png); Detailed [Later customer payment](../artifacts/classDiagram/DetailClassDiagram/story15.png) | FR89-FR94 |
-| Domain Story 16 — [Unlinked receipt](../artifacts/classDiagram/DomainClassDiagram/story16.png); Detailed [Unlinked receipt](../artifacts/classDiagram/DetailClassDiagram/story16.png) | FR95-FR99 |
-| Domain Story 17 — [AR list and aging](../artifacts/classDiagram/DomainClassDiagram/story17.png); Detailed [AR list and aging](../artifacts/classDiagram/DetailClassDiagram/story17.png) | FR100-FR103 |
-| Domain Story 18 — [Customer balances](../artifacts/classDiagram/DomainClassDiagram/story18.png); Detailed [Customer balances](../artifacts/classDiagram/DetailClassDiagram/story18.png) | FR8-FR9 |
+| Artifact ID | Artifact Name | Requirement ID |
+| :----------: | :----------: | :----------: |
+| DCD-1, DTD-1 | Domain Story 1 — [Manage customers](../artifacts/classDiagram/DomainClassDiagram/story1.png); Detailed [Manage customers](../artifacts/classDiagram/DetailClassDiagram/story1.png) | FR1-FR7 |
+| DCD-2, DTD-2 | Domain Story 2 — [Manage employees](../artifacts/classDiagram/DomainClassDiagram/story2.png); Detailed [Manage employees](../artifacts/classDiagram/DetailClassDiagram/story2.png) | FR10-FR15 |
+| DCD-3, DTD-3 | Domain Story 3 — [Manage vendors](../artifacts/classDiagram/DomainClassDiagram/story3.png); Detailed [Manage vendors](../artifacts/classDiagram/DetailClassDiagram/story3.png) | FR16-FR20 |
+| DCD-4, DTD-4 | Domain Story 4 — [Add vehicle](../artifacts/classDiagram/DomainClassDiagram/story4.png); Detailed [Add vehicle](../artifacts/classDiagram/DetailClassDiagram/story4.png) | FR21-FR25 |
+| DCD-5, DTD-5 | Domain Story 5 — [Browse vehicles](../artifacts/classDiagram/DomainClassDiagram/story5.png); Detailed [Browse vehicles](../artifacts/classDiagram/DetailClassDiagram/story5%20with%20calculateProfit%20method.png) | FR26-FR29 |
+| DCD-6, DTD-6 | Domain Story 6 — [Manage parts](../artifacts/classDiagram/DomainClassDiagram/story6.png); Detailed [Manage parts](../artifacts/classDiagram/DetailClassDiagram/Story6%20with%20private%20service%20methods.png) | FR30-FR35 |
+| DCD-7 | Domain Story 7 — [Banks and accounts](../artifacts/classDiagram/DomainClassDiagram/story7.png) | FR36-FR41 |
+| DCD-8, DTD-8 | Domain Story 8 — [Transaction ledger](../artifacts/classDiagram/DomainClassDiagram/story8.png); Detailed [Transaction ledger](../artifacts/classDiagram/DetailClassDiagram/story8.png) | FR42-FR48 |
+| DCD-9, DTD-9 | Domain Story 9 — [Statement lines](../artifacts/classDiagram/DomainClassDiagram/story9.png); Detailed [Statement lines](../artifacts/classDiagram/DetailClassDiagram/story9.png) | FR49-FR53 |
+| DCD-10, DTD-10 | Domain Story 10 — [Account transfers](../artifacts/classDiagram/DomainClassDiagram/story10.png); Detailed [Account transfers](../artifacts/classDiagram/DetailClassDiagram/story10.png) | FR54-FR57 |
+| DCD-11, DTD-11 | Domain Story 11 — [Draft sales invoice](../artifacts/classDiagram/DomainClassDiagram/story11.png); Detailed [Draft sales invoice](../artifacts/classDiagram/DetailClassDiagram/story11.png) | FR58-FR65 |
+| DCD-12, DTD-12 | Domain Story 12 — [Post sales invoice](../artifacts/classDiagram/DomainClassDiagram/story12.png); Detailed [Post sales invoice](../artifacts/classDiagram/DetailClassDiagram/story12.png) | FR66-FR70 |
+| DCD-13, DTD-13 | Domain Story 13 — [Cancel and browse invoices](../artifacts/classDiagram/DomainClassDiagram/story13.png); Detailed [Cancel and browse invoices](../artifacts/classDiagram/DetailClassDiagram/story13.png) | FR71-FR74 |
+| DCD-13.1, DTD-13.1 | Domain Story 13.1 — [Customer invoices](../artifacts/classDiagram/DomainClassDiagram/story13.1.png); Detailed [Customer invoices](../artifacts/classDiagram/DetailClassDiagram/story13.1.png) | FR75-FR79 |
+| DTD-14 | Detailed Story 14 — [Payment condition, receipt, and AR](../artifacts/classDiagram/DetailClassDiagram/story14.png) | FR80-FR88 |
+| DCD-15, DTD-15 | Domain Story 15 — [Later customer payment](../artifacts/classDiagram/DomainClassDiagram/story15.png); Detailed [Later customer payment](../artifacts/classDiagram/DetailClassDiagram/story15.png) | FR89-FR94 |
+| DCD-16, DTD-16 | Domain Story 16 — [Unlinked receipt](../artifacts/classDiagram/DomainClassDiagram/story16.png); Detailed [Unlinked receipt](../artifacts/classDiagram/DetailClassDiagram/story16.png) | FR95-FR99 |
+| DCD-17, DTD-17 | Domain Story 17 — [AR list and aging](../artifacts/classDiagram/DomainClassDiagram/story17.png); Detailed [AR list and aging](../artifacts/classDiagram/DetailClassDiagram/story17.png) | FR100-FR103 |
+| DCD-18, DTD-18 | Domain Story 18 — [Customer balances](../artifacts/classDiagram/DomainClassDiagram/story18.png); Detailed [Customer balances](../artifacts/classDiagram/DetailClassDiagram/story18.png) | FR8-FR9 |
 
 ## Activity Diagram Traceability
 
 | Artifact ID | Artifact Name | Requirement ID |
-| :-------------: | :----------: | :----------: |
+| :----------: | :----------: | :----------: |
 | AD-SI | [Create Invoice](../artifacts/activityDiagram/activityCreateInvoice.png) | FR58-FR70, FR80-FR88, NFR1, NFR3 |
 | AD-PV | [Purchase Vehicle](../artifacts/activityDiagram/activityPurchaseVehicle.png) | FR21-FR25 |
 
@@ -336,12 +336,3 @@ This section provides access to the project documents and design artifacts that 
 
 * [Incremental User Stories](incremental_user_stories.md)
 * [AutoPlex Motors project site](../index.html)
-* [Updated Entity Relationship Diagram](../artifacts/ERDiagram/autoplex_motors_erd_v3.png)
-* [Use Case Diagram — Create Sales Invoice](../artifacts/useCaseDiagram/Create%20Invoice.png)
-* [Use Case Diagram — Purchase Vehicle](../artifacts/useCaseDiagram/purchase%20Vehicle.png)
-* [Activity Diagram — Create Invoice](../artifacts/activityDiagram/activityCreateInvoice.png)
-* [Activity Diagram — Purchase Vehicle](../artifacts/activityDiagram/activityPurchaseVehicle.png)
-* [Domain and Detailed Class Diagrams](../index.html#class)
-* [Sequence Diagrams](../index.html#sequence)
-* [State Machine Diagrams](../index.html#statemachine)
-* [Object Diagrams](../index.html#object)
