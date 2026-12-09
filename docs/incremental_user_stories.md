@@ -2,7 +2,7 @@
 
 Each story below is small enough to build, test, and merge to main on its own. A story depends only on earlier stories. Every **Not yet** line says what is deliberately left out and which later story adds it, so no story refers to a table that does not exist yet.
 
-Banking is built before receivables and payables. Every customer payment is saved directly as a Bank Receipt, and every vendor payment directly as a Bank Payment. No temporary payment tables are needed and nothing has to be migrated later.
+Banking is built before receivables. Every customer payment is saved directly as a Bank Receipt. No temporary payment table is needed.
 
 ## Delivery sequence
 
@@ -11,26 +11,6 @@ Banking is built before receivables and payables. Every customer payment is save
 - Phase 3, Banking foundation: 7 Banks and bank accounts, 8 Internal transaction ledger, 9 Simulated statement lines, 10 Transfer between accounts
 - Phase 4, Sales invoice: 11 Create a draft sales invoice, 12 Post a sales invoice, 13 Cancel and browse sales invoices
 - Phase 5, Accounts Receivable: 14 Payment condition, receipt, and AR, 15 Record a later customer payment, 16 Record a receipt not linked to AR, 17 AR list and aging, 18 Customer balances
-- Phase 6, Accounts Payable: 19 Vehicle purchase payment condition and AP, 20 Record a later vendor payment, 21 Record a payment not linked to AP, 22 AP list and aging
-- Phase 7, Corrections: 23 Reverse a banking transaction
-- Phase 8, Statement adjustments: 24 Statement-only adjustment, 25 Add and post an adjustment
-- Phase 9, Reporting: 26 Revenue, 27 COGS, 28 Operating expenses, 29 Profit & Loss report, 30 Compare periods, 31 Drill-down and export
-
-## Rules that apply to every story
-
-- Posting is atomic: all related records save, or none do.
-- Posted records are reversed or cancelled, never deleted.
-- Money uses decimal arithmetic.
-- Records keep their creation date, user, reference, and status.
-- Validation errors are shown before posting.
-- Every receipt and payment has a bank account. Cash uses a Cash on hand account.
-- Every posted receipt, payment, transfer, and adjustment creates exactly one Transaction and one statement line.
-
-## Data model notes
-
-- Bank Receipt links to the Sales Invoice (`salesInvoiceId`) and, when one exists, the AR Invoice (`arInvoiceId`). A fully paid sale has no AR Invoice, so the Sales Invoice link is what ties its receipt to the sale.
-- Bank Payment links to the Vehicle (`vehicleId`) and, when one exists, the AP Bill (`apBillId`), for the same reason.
-- No Customer Payment or Vendor Payment table is used.
 
 ## Phase 1: Master data
 
@@ -74,7 +54,7 @@ As an administrator,
 
 - Invoices can record the responsible salesperson
 
-**Not yet:** payroll and commission expense in reports (Story 28).
+**Not yet:** payroll and commission reporting are outside the current scope.
 
 **Acceptance criteria**
 
@@ -131,7 +111,7 @@ Total Vehicle Cost =
 Purchase Price + Additional Costs
 ```
 
-**Not yet:** payment condition, AP Bill, and any payment (Story 19).
+**Not yet:** payment condition and vehicle payments are outside the current scope.
 
 **Acceptance criteria**
 
@@ -187,7 +167,7 @@ As a parts inventory manager,
 
 - Parts are reordered before stock runs out
 
-**Not yet:** quantity changes from sales or usage, and parts COGS (Story 27). Quantity is edited manually for now.
+**Not yet:** quantity changes from sales or usage are outside the current scope. Quantity is edited manually for now.
 
 **Acceptance criteria**
 
@@ -215,7 +195,7 @@ As an accountant,
 
 - AutoPlex can track cash held at different institutions
 
-**Not yet:** transactions and statement lines (Stories 8 and 9), receipts (Story 14), and payments (Story 19).
+**Not yet:** transactions and statement lines (Stories 8 and 9), and receipts (Story 14).
 
 **Acceptance criteria**
 
@@ -243,9 +223,9 @@ As an accountant,
 
 - Every bank movement can be audited
 - Book balances can be calculated from transactions
-- Transfers, receipts, payments, adjustments, and reversals all post the same way
+- Transfers and receipts post through the same transaction service
 
-**Not yet:** the screens that create Transactions: transfers (Story 10), receipts (Stories 14 to 16), payments (Stories 19 to 21), adjustments (Story 25), and reversals (Story 23). This story is tested through the posting service until Story 10 adds the first screen.
+**Not yet:** the screens that create Transactions: transfers (Story 10) and receipts (Stories 14 to 16). This story is tested through the posting service until Story 10 adds the first screen.
 
 **Acceptance criteria**
 
@@ -273,8 +253,6 @@ As an accountant,
 New Running Balance =
 Previous Running Balance + Deposit − Withdrawal
 ```
-
-**Not yet:** statement-only adjustments (Story 24).
 
 **Acceptance criteria**
 
@@ -386,7 +364,7 @@ As a salesperson,
 - Mistakes are corrected without losing history
 - The vehicle can return to inventory
 
-**Not yet:** cancelling invoices that already have payments (Story 23).
+**Not yet:** cancelling invoices that already have payments.
 
 **Acceptance criteria**
 
@@ -534,316 +512,3 @@ As an accountant,
 3. Both update on posting, payment, and cancellation.
 4. Balance is never negative.
 
-## Phase 6: Accounts Payable
-
-### Story 19: Vehicle purchase payment condition and AP
-
-**Depends on:** Stories 4, 9
-
-As a purchasing officer,
-
-**I want to:**
-
-- Record whether the vehicle was paid in full, paid partially, or bought on credit
-- Enter the amount paid now, method, reference, and the bank account it comes from
-- Have an AP Bill created only when a vendor balance remains
-
-**so that:**
-
-- Unpaid vendor balances appear in Accounts Payable
-- Inventory cost is unaffected by payment
-
-The amount paid now is saved as a Bank Payment linked to the vehicle, and to the AP Bill when one is created. The payment posts its Transaction and statement line through Stories 8 and 9.
-
-```text
-Vehicle cost:      $40,000
-Immediate payment: $15,000
-AP Bill: amount $40,000, paid $15,000, balance $25,000, status Partial
-```
-
-**Not yet:** later vendor payments (Story 20).
-
-**Acceptance criteria**
-
-1. Paid in full creates no AP Bill.
-2. Partial and credit purchases create an AP Bill.
-3. The AP amount equals the vehicle total cost.
-4. Amount paid now cannot be negative or exceed the total cost.
-5. Vehicle total cost does not change when the AP Bill is paid.
-6. A bank account is required whenever an amount is paid, and the payment cannot exceed its book balance.
-7. The AP Bill, Bank Payment, Transaction, statement line, and book balance save together.
-
-### Story 20: Record a later vendor payment
-
-**Depends on:** Story 19
-
-As an accounts payable clerk,
-
-**I want to:**
-
-- Select an open AP Bill and enter the date, amount, method, reference, and bank account
-- See the payment history on the bill
-
-**so that:**
-
-- AP and vendor balances stay current
-
-**Acceptance criteria**
-
-1. Amount must be greater than zero.
-2. Amount cannot exceed the AP balance.
-3. Each installment creates a separate Bank Payment with its own Transaction and statement line.
-4. AP paid, balance, and status update together.
-5. Vendor outstanding balance updates.
-6. The payment cannot exceed the bank account's book balance.
-7. Previous payments are never overwritten.
-
-### Story 21: Record a payment not linked to AP
-
-**Depends on:** Story 9
-
-As an accounts payable clerk,
-
-**I want to:** record a payment to a vendor, employee, or other payee, with a payment category, that is not linked to AP
-
-**so that:**
-
-- Money paid out reduces the correct account
-- Expenses carry a category for reporting
-
-**Acceptance criteria**
-
-1. Payee, payment category, date, amount, method, and bank account are required.
-2. Payment cannot exceed the available bank balance.
-3. The payment creates one Transaction and one statement line and decreases the book balance.
-4. Inventory purchases and AP settlements are not treated as operating expenses.
-5. Each payment is separate and previous payments are never overwritten.
-
-### Story 22: AP list and aging
-
-**Depends on:** Story 19
-
-As an accountant,
-
-**I want to:** view open AP Bills with days overdue and status
-
-**so that:**
-
-- I know what we owe and when it is due
-
-**Acceptance criteria**
-
-1. The list shows vendor, bill, due date, amount, paid, balance, days, and status.
-2. Days overdue is never below zero.
-3. An open bill with a past due date shows Overdue.
-4. Vendor outstanding balance equals the sum of that vendor's open AP balances.
-
-## Phase 7: Corrections
-
-### Story 23: Reverse a banking transaction
-
-**Depends on:** Stories 15, 16, 20, 21
-
-As an accountant,
-
-**I want to:** reverse an incorrect receipt or payment
-
-**so that:**
-
-- History is preserved and balances are corrected
-- AR or AP balances are restored
-
-This also lets Story 13 cancel invoices that were paid, after their receipts are reversed.
-
-**Acceptance criteria**
-
-1. A reversal requires a reason and references the original Transaction.
-2. A reversed receipt creates an outgoing Transaction. A reversed payment creates an incoming Transaction.
-3. The reversal amount equals the amount being reversed.
-4. Bank balance, AR or AP balance, and invoice or bill status are restored.
-5. The original and the reversal both stay visible.
-6. The same Transaction cannot be reversed twice.
-7. The reversal Transaction gets its own statement line.
-
-## Phase 8: Statement adjustments
-
-### Story 24: Statement-only adjustment
-
-**Depends on:** Story 9
-
-As an accountant,
-
-**I want to:** add bank-originated activity such as interest, charges, and refunds to the statement only
-
-**so that:**
-
-- The statement can show bank-originated activity before it is recorded in the books
-
-Types: Interest Received, Bank Service Charge, Returned Customer Payment, Vendor Refund, Automatic Loan Payment, Card Processing Fee, Other Adjustment.
-
-```text
-transactionId = null
-source = Manual
-statementStatus = Cleared
-matchStatus = Unmatched
-```
-
-**Acceptance criteria**
-
-1. Account, date, type, direction, amount, and description are required.
-2. Interest defaults to incoming and bank charges to outgoing.
-3. No Transaction is created and the book balance does not change.
-4. The statement running balance updates.
-5. A bank reference is unique within the account when provided.
-
-### Story 25: Add and post an adjustment to books
-
-**Depends on:** Story 24
-
-As an accountant,
-
-**I want to:** add an adjustment and post its internal Transaction at the same time
-
-**so that:**
-
-- Known interest and charges are recorded in both places immediately
-
-**Acceptance criteria**
-
-1. Exactly one Transaction and one statement line are created and linked.
-2. The line is marked Matched.
-3. Book balance increases for incoming and decreases for outgoing adjustments.
-4. No duplicate statement line is created.
-5. Posting is atomic.
-
-## Phase 9: Reporting
-
-### Story 26: Revenue
-
-**Depends on:** Stories 12, 25
-
-As a financial controller,
-
-**I want to:** have revenue calculated from posted business records
-
-**so that:**
-
-- Collections are not counted twice and tax is not reported as income
-
-```text
-Total Revenue =
-Vehicle Revenue + Service Revenue + Fee Income
-+ Interest Income + Other Income − Discounts
-```
-
-**Acceptance criteria**
-
-1. Revenue comes from posted, non-cancelled Sales Invoices, regardless of payment status.
-2. Sales tax, AR receipts, and bank transfers are excluded.
-3. Interest and other income come from posted incoming adjustments only.
-4. Statement-only unmatched adjustments are excluded.
-
-### Story 27: Cost of goods sold
-
-**Depends on:** Stories 6, 12
-
-As a financial controller,
-
-**I want to:** have COGS calculated from the cost of inventory sold
-
-**so that:**
-
-- Gross profit reflects true cost
-
-```text
-Vehicle COGS = Vehicle.totalCost
-Parts COGS = Actual quantity sold × Cost Price
-```
-
-**Acceptance criteria**
-
-1. Only vehicles on posted invoices are included, once each.
-2. Unsold inventory and AP payments create no COGS.
-3. Cancelled sales reverse their COGS.
-4. Parts COGS stays zero until part sale or usage records exist.
-
-### Story 28: Operating expenses
-
-**Depends on:** Stories 2, 21, 25
-
-As a financial controller,
-
-**I want to:** see operating expenses from payroll and categorized payments
-
-**so that:**
-
-- Inventory and loan payments are not expensed
-
-**Acceptance criteria**
-
-1. Salary, bonus, and commission come from employee and invoice records.
-2. Categorized bank payments and posted bank charges are included.
-3. Vehicle and parts purchases, AP settlements for inventory, loan principal, tax, transfers, and revenue-reversing refunds are excluded.
-4. The same expense is never counted from both an accrual and a cash payment.
-5. Interest received is income, not a negative expense.
-
-### Story 29: Profit & Loss report
-
-**Depends on:** Stories 26, 27, 28
-
-As a financial controller,
-
-**I want to:** see a Profit & Loss report for a selected month, quarter, or year to date
-
-**so that:**
-
-- I can evaluate profitability
-
-**Acceptance criteria**
-
-1. Shows total revenue, COGS, gross profit, operating expenses, net profit, gross margin, and net margin.
-2. Draft and cancelled invoices are excluded.
-3. Results are the same for the same period and data.
-
-### Story 30: Compare periods
-
-**Depends on:** Story 29
-
-As a financial controller,
-
-**I want to:** compare the current period with a previous one
-
-**so that:**
-
-- I can see growth, decline, and margin changes
-
-```text
-Percentage Change =
-(Current − Previous) ÷ Absolute Previous × 100
-```
-
-**Acceptance criteria**
-
-1. Periods do not overlap and use the same rules.
-2. Change shows as unavailable when the previous amount is zero.
-3. Negative profit displays clearly.
-
-### Story 31: Drill-down and export
-
-**Depends on:** Story 29
-
-As an accountant,
-
-**I want to:** open the records behind each amount and export the report
-
-**so that:**
-
-- Every figure is auditable and shareable
-
-**Acceptance criteria**
-
-1. Drill-down totals equal the report amount, and records keep their references.
-2. Posted records cannot be edited from the report without permission.
-3. Exports show the period, current and previous values, company name, and generation date.
-4. Exported totals match the screen, and exporting changes no data.
-5. Only authorized users can drill down into or export sensitive reports.
