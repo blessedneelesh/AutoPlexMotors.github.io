@@ -334,7 +334,7 @@ The following tables connect the in-scope requirements to the design artifacts t
 
 This section provides access to the project documents and design artifacts that support and illustrate the requirements in this SRS.
 
-* [Incremental User Stories](incremental_user_stories.md)
+* [Incremental User Stories (PDF)](AutoPlex_Motors_Incremental_User_Stories.pdf)
 * [Mid-term SRS](https://github.com/blessedneelesh/AutoPlexMotors.github.io/blob/main/docs/software_requirements_specification.md)
 * [Proposal for AutoPlex Motors](https://github.com/blessedneelesh/GVSU-CIS641-FullStackDeveloper/blob/main/docs/proposal-template.md)
 * [Project Link](https://github.com/blessedneelesh/GVSU-CIS641-FullStackDeveloper)
