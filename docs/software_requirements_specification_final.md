@@ -295,14 +295,14 @@ The following tables connect the in-scope requirements to the design artifacts t
 ## Use Case Diagram Traceability
 
 | Artifact ID | Artifact Name | Requirement ID |
-| :----------: | :----------: | :----------: |
+| :---------- | :---------- | :---------- |
 | UC-SI | [Create Sales Invoice](../artifacts/useCaseDiagram/CreateInvoice.png) | FR58-FR70 |
 | UC-PV | [Purchase Vehicle](../artifacts/useCaseDiagram/purchaseVehicle.png) | FR21-FR25 |
 
 ## Class Diagram Traceability
 
 | Artifact ID | Artifact Name | Requirement ID |
-| :----------: | :----------: | :----------: |
+| :---------- | :---------- | :---------- |
 | DCD-1, DTD-1 | Domain Story 1 — [Manage customers](../artifacts/classDiagram/DomainClassDiagram/story1.png); Detailed [Manage customers](../artifacts/classDiagram/DetailClassDiagram/story1.png) | FR1-FR7 |
 | DCD-2, DTD-2 | Domain Story 2 — [Manage employees](../artifacts/classDiagram/DomainClassDiagram/story2.png); Detailed [Manage employees](../artifacts/classDiagram/DetailClassDiagram/story2.png) | FR10-FR15 |
 | DCD-3, DTD-3 | Domain Story 3 — [Manage vendors](../artifacts/classDiagram/DomainClassDiagram/story3.png); Detailed [Manage vendors](../artifacts/classDiagram/DetailClassDiagram/story3.png) | FR16-FR20 |
@@ -326,7 +326,7 @@ The following tables connect the in-scope requirements to the design artifacts t
 ## Activity Diagram Traceability
 
 | Artifact ID | Artifact Name | Requirement ID |
-| :----------: | :----------: | :----------: |
+| :---------- | :---------- | :---------- |
 | AD-SI | [Create Invoice](../artifacts/activityDiagram/activityCreateInvoice.png) | FR58-FR70, FR80-FR88, NFR1, NFR3 |
 | AD-PV | [Purchase Vehicle](../artifacts/activityDiagram/activityPurchaseVehicle.png) | FR21-FR25 |
 
@@ -335,4 +335,7 @@ The following tables connect the in-scope requirements to the design artifacts t
 This section provides access to the project documents and design artifacts that support and illustrate the requirements in this SRS.
 
 * [Incremental User Stories](incremental_user_stories.md)
-* [AutoPlex Motors project site](../index.html)
+* [Mid-term SRS](https://github.com/blessedneelesh/AutoPlexMotors.github.io/blob/main/docs/software_requirements_specification.md)
+* [AutoPlex Motors project site](https://blessedneelesh.github.io/AutoPlexMotors.github.io/)
+* [AutoPlex Motors Database DDL (v3)](AutoPlex_motors_DDL.sql)
+* [AutoPlex Motors Database DML](AutoPlex_motors_DML.sql)
