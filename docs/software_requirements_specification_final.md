@@ -335,4 +335,7 @@ The following tables connect the in-scope requirements to the design artifacts t
 This section provides access to the project documents and design artifacts that support and illustrate the requirements in this SRS.
 
 * [Incremental User Stories](incremental_user_stories.md)
+* [Mid-term SRS](https://github.com/blessedneelesh/AutoPlexMotors.github.io/blob/main/docs/software_requirements_specification.md)
 * [AutoPlex Motors project site](https://blessedneelesh.github.io/AutoPlexMotors.github.io/)
+* [AutoPlex Motors Database DDL (v3)](AutoPlex_motors_DDL.sql)
+* [AutoPlex Motors Database DML](AutoPlex_motors_DML.sql)
