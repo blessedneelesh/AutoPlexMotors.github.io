@@ -336,6 +336,7 @@ This section provides access to the project documents and design artifacts that 
 
 * [Incremental User Stories](incremental_user_stories.md)
 * [Mid-term SRS](https://github.com/blessedneelesh/AutoPlexMotors.github.io/blob/main/docs/software_requirements_specification.md)
+* [Proposal for AutoPlex Motors](https://github.com/blessedneelesh/AutoPlexMotors.github.io/blob/main/docs/proposal-template.md)
 * [Project Link](https://github.com/blessedneelesh/GVSU-CIS641-FullStackDeveloper)
 * [AutoPlex Motors project site](https://blessedneelesh.github.io/AutoPlexMotors.github.io/)
 * [AutoPlex Motors Database DDL](AutoPlex_motors_DDL.sql)
